@@ -1,0 +1,2 @@
+# Opcional: segmentación con U-Net (entrenamiento + inferencia)
+torch>=2.2

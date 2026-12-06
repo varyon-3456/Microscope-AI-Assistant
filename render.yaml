@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: microscope-ai-assistant
+    runtime: python
+    plan: free
+    buildCommand: pip install --upgrade pip && pip install -r backend/requirements-render.txt
+    startCommand: cd backend && python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: MAX_SIDE
+        value: "1280"          # limita el tamaño de procesamiento (plan free = 512 MB RAM)
+      - key: MAX_UPLOAD_MB
+        value: "20"
+      - key: ANTHROPIC_MODEL
+        value: claude-sonnet-5-5
+      - key: ANTHROPIC_API_KEY  # opcional: pégala en el panel de Render
+        sync: false
